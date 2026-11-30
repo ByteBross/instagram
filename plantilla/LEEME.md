@@ -7,10 +7,12 @@ Todo lo necesario para que los reels y carruseles se vean iguales cada semana.
 | Archivo | Qué es |
 |---|---|
 | `HISTORIA.md` | Personajes, episodios publicados y temas ya usados. **Léelo antes de escribir.** |
-| `chars.js` | Los muñecos planos (`char({...})`). Los colores de cada personaje están en HISTORIA.md. |
+| `chars.js` | Los muñecos planos (`char({...})`) y el reparto fijo `cast` (Lucía, Paco, Carmen, Marta, Antonio, fontaneros). Opciones extra: `glasses`, `mustache`. |
+| `escenas.js` | Piezas comunes de los reels: tarjeta de reseña, notificación, chat, cocina, calendario, etiquetas y animación base `tick({talk, extra, T})`. |
 | `reel.js` | Motor de vídeo: renderiza fotogramas con Playwright y monta el MP4 con ffmpeg. |
 | `base.js` | Fuentes incrustadas en base64 y colores de la marca. |
-| `reel-lucia.js`, `reel-paco.js`, `reel-carmen.js` | Episodios ya publicados, como ejemplo de guion técnico. |
+| `reel-lucia.js`, `reel-paco.js`, `reel-carmen.js` | Episodios 1–3, como ejemplo de guion técnico. |
+| `reel-paco-resena.js`, `reel-marta.js`, `reel-antonio.js` | Episodios 4–6 (semana 30 nov), ya con `cast` y `escenas.js`. Portada propia en una escena oculta (`data-s="40"`, `coverAt: 40.5`). |
 | `carrusel-ejemplo.js` | Carrusel ilustrado de 7 diapositivas (1080×1350). |
 | `render.py` | Plantilla antigua de solo texto (ya no se usa). |
 
@@ -21,6 +23,7 @@ cd plantilla && npm install          # fuentes
 mkdir -p audio                        # aquí va el mp3 de la locución (no se sube al repositorio)
 OUT=/ruta/de/trabajo node reel.js reel-lucia.js stills   # fotogramas de prueba
 OUT=/ruta/de/trabajo node reel.js reel-lucia.js          # vídeo + portada
+OUT=/ruta/de/trabajo node reel.js reel-lucia.js cover    # solo la portada
 OUT=/ruta/de/trabajo node carrusel-ejemplo.js            # PNG del carrusel
 ```
 

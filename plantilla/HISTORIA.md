@@ -13,18 +13,21 @@ Cada episodio es un problema real de un negocio y su solución, visto desde el p
 
 ## Personajes
 
-Parámetros para `char()` de `chars.js`.
+Parámetros para `char()` de `chars.js`. Desde el 30 nov 2026 también están en `cast` (`cast.paco('id', {...})`): úsalo siempre para que cada personaje salga igual.
 
 | Personaje | Quién es | Parámetros |
 |---|---|---|
 | **Lucía** | Clienta. Práctica, quiere respuestas rápidas y claras. | `skin:'#f0c4a0', shirt:'#e2481b', hair:'#3a2a1e', style:'bob'` |
 | **Paco** | Fontanero. Trabaja muy bien, contesta rápido, le daba corte pedir reseñas. | `skin:'#f2d0b0', shirt:'#17130a', pants:'#4d4740', style:'none', cap:'#e2481b'` |
 | **Carmen** | Peluquera, dueña de «Peluquería Carmen». Iba desbordada con los mensajes. | `skin:'#f0c4a0', shirt:'#e2481b', hair:'#3a2a1e', style:'bun'` |
+| **Marta** | Clienta, vecina de Lucía. Mira las reseñas antes de llamar a nadie. | `skin:'#c98f66', shirt:'#5e7a6a', hair:'#7a3b1e', style:'curly'` |
+| **Antonio** | Cliente mayor, gafas y bigote. Escribe en caliente cuando algo sale mal. | `skin:'#eac3a0', shirt:'#4d5863', pants:'#6b655c', hair:'#b5aea3', style:'short', glasses:true, mustache:'#948c80'` |
 | Fontanero 1 | Secundario. Contesta dos días tarde. | `skin:'#e9b98f', shirt:'#6f7d8c', style:'none', cap:'#4d5863'` |
 | Fontanero 2 | Secundario. Nunca da precio («depende, llámame»). | `skin:'#c98f66', shirt:'#b89b6a', style:'none', cap:'#8c7446'` |
 | Clientes de Carmen | Secundarios, sin nombre. | pelo `short` o `curly`, camiseta `#6f7d8c`, con `cape:'#ffffff'` en el sillón |
+| Laura | Secundaria (solo carrusel). Novia a la que Carmen manda un presupuesto. | `skin:'#f2d0b0', shirt:'#e9b9a3', hair:'#b07a3e', style:'bob'` |
 
-Escenarios ya dibujados: casa de Lucía (tubería, cuadro, cubo) y peluquería de Carmen (espejo, estantería, sillón, mostrador con el móvil).
+Escenarios ya dibujados: casa de Lucía (tubería, cuadro, cubo), peluquería de Carmen (espejo, estantería, sillón, mostrador con el móvil) y cocina (azulejos, armarios, fregadero y grifo que gotea: `kitchen()` en `escenas.js`). Piezas comunes en `escenas.js`: tarjeta de reseña sin logotipos, notificación, chat, calendario, etiquetas y la animación base (`tick`).
 
 ## Episodios publicados
 
@@ -34,13 +37,19 @@ Escenarios ya dibujados: casa de Lucía (tubería, cuadro, cubo) y peluquería d
 | 2 | 25 nov 2026 | Paco se va sin pedir la reseña | Profesional | Paco arregla la fuga de Lucía y se va sin pedir la reseña porque le da corte. Luego la pide en caliente, manda el enlace por WhatsApp y contesta a todas. Acaba con más estrellas y más llamadas. | Cómo pedir reseñas de Google sin que dé corte. |
 | 3 | 27 nov 2026 | Carmen no da abasto | Profesional | Carmen corta el pelo mientras el móvil no para; cuando contesta, el cliente ya se ha ido a otra peluquería. Activa 4 ajustes de WhatsApp Business (bienvenida, ausencia, respuestas rápidas, catálogo) y el móvil responde solo. | WhatsApp Business puede contestar por ti. |
 
-Estado actual: Paco ya tiene reseñas y más llamadas. Carmen tiene el WhatsApp automatizado. Lucía es clienta satisfecha de Paco.
+| 4 | 30 nov 2026 | Paco recibe su primera reseña de 1 estrella | Profesional | Paco tiene 23 reseñas de 5 estrellas y le llega una de 1 de Antonio («Vino, cobró y al día siguiente seguía goteando»). Su impulso es contestar en caliente («¡Eso es mentira!»): error. Respira y contesta en 4 pasos. Su respuesta: «Gracias por contarlo, Antonio. Siento que siga goteando. El sábado estaba en otra urgencia. Te llamo hoy y lo dejamos bien.» | Cómo contestar una reseña mala: gracias, reconoce sin discutir, explica en una frase, solución por privado. La respuesta la leen los que vienen detrás. |
+| 5 | 2 dic 2026 | Marta mira las reseñas antes de llamar | Clienta | Marta, vecina de Lucía, tiene una fuga en la cocina. Mira las reseñas: el Fontanero 1 no contesta a ninguna; el Fontanero 2 contesta «Eso es mentira. A ver si pagas»; Paco contesta bien a la de Antonio. Marta llama a Paco: «si algo sale mal, este da la cara». | Una reseña mala no te hunde; una mala respuesta, sí. |
+| 6 | 4 dic 2026 | Antonio escribió la reseña en caliente | Cliente enfadado | Paco le arregló el grifo a Antonio el viernes; el sábado volvió a gotear, Antonio llamó, nadie contestó (Paco estaba en otra urgencia) y escribió la reseña. Solo necesitaba que alguien le preguntara «¿todo bien?». Ahora Paco escribe al día siguiente de cada trabajo: «Hola, soy Paco. ¿Qué tal sigue el grifo? Si notas algo, me dices y me paso.» | Mensaje de seguimiento al día siguiente: los problemas le llegan a él y no a las reseñas. |
+
+Estado actual: Paco tiene 23 reseñas de 5 estrellas y una de 1 (Antonio) contestada bien; ahora manda un mensaje de seguimiento al día siguiente de cada trabajo. Marta es nueva clienta de Paco. Carmen tiene el WhatsApp automatizado. Lucía es clienta satisfecha de Paco. No se ha contado si Antonio cambió su reseña.
 
 ## Ideas para continuar
 
 - El episodio 3 desde el lado del cliente: alguien escribe a Carmen a las 23:41 y recibe respuesta al momento.
 - Lucía busca peluquería y encuentra (o no) a Carmen en Google Maps.
-- Paco recibe una reseña mala y tiene que contestarla.
+- Antonio vuelve a llamar a Paco (¿cambia la reseña él solo?) o recomienda a Paco a un amigo.
+- Marta busca peluquería y no encuentra a Carmen en Google Maps (o la encuentra con horario mal puesto).
+- Carmen manda presupuestos de novia y no le contestan (ya salió en carrusel; podría ser episodio).
 - Carmen quiere que le reserven cita sin tener que contestar ella.
 
 ## Temas ya usados en posts y carruseles (no repetir)
@@ -48,9 +57,11 @@ Estado actual: Paco ya tiene reseñas y más llamadas. Carmen tiene el WhatsApp 
 - Semana 9 nov: precio el mismo día, sin intermediarios, pago 50/50, «hacemos la web de tu negocio».
 - Semana 16 nov: frases de web que convencen, Google Maps en 6 pasos, test de 30 segundos de tu web, ¿basta con Instagram?, ¿cuánto cuesta una web?
 - Semana 23 nov: ¿hago la web yo o la encargo?, diccionario web sin palabras raras, checklist antes de encargar tu web (ilustrado con Carmen), pedir reseñas, WhatsApp Business, contestar rápido.
+- Semana 30 nov: contestar una reseña mala (4 pasos), por qué importa cómo contestas (vista del cliente), mensaje de seguimiento al día siguiente del trabajo, festivos de diciembre: avisar del horario en 5 sitios (Google, WhatsApp, Instagram, web, puerta), presupuesto sin respuesta: 3 mensajes (días 2, 5 y 10). Carruseles ilustrados con Carmen y Laura.
 
 ## Qué ha funcionado
 
 - El post con más alcance de noviembre entre los educativos fue «Google Maps en 6 pasos»: concreto, gratis, paso a paso y para negocio local.
 - Los carruseles de solo texto sobre webs llegan a muy poca gente (19–35 cuentas).
-- Los reels de historia con muñecos se estrenaron el 24 nov 2026: comparar su alcance y tiempo de visionado con el reel de solo texto de esa mañana (16 cuentas, 9,6 s de media).
+- Semana 23 nov: los 3 reels de historia con muñecos llegaron a 148–202 cuentas (media 172) con 10–11,5 s de visionado medio; el reel de solo texto de esa semana, a 16 cuentas (9,6 s). Los carruseles sobre webs, 15–27 cuentas. El mejor: Carmen y WhatsApp Business (202 cuentas, 12 interacciones, 1 compartido).
+- Los reels no consiguen guardados (0 en todos): por eso desde el 30 nov cada pieza lleva un mensaje o plantilla para copiar y guardar.

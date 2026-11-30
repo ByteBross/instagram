@@ -1,6 +1,6 @@
 // Muñecos planos de la marca. viewBox 600x900. Cada parte animable lleva clase para tick().
 const INK = '#17130a', ACC = '#e2481b';
-function char({ id, skin = '#f2c9a5', shirt = ACC, pants = INK, hair = '#3a2a1e', style = 'bob', cap = null, mouth = 'smile', brows = 'flat', armL = 12, armR = -12, phone = false, wrench = false, scissors = false, cape = null, w = 600 }) {
+function char({ id, skin = '#f2c9a5', shirt = ACC, pants = INK, hair = '#3a2a1e', style = 'bob', cap = null, mouth = 'smile', brows = 'flat', armL = 12, armR = -12, phone = false, wrench = false, scissors = false, cape = null, glasses = null, mustache = null, w = 600 }) {
   const mouths = {
     smile: `<path d="M262 250 Q300 288 338 250" fill="none" stroke="${INK}" stroke-width="9" stroke-linecap="round"/>`,
     big: `<path d="M256 244 Q300 300 344 244 Z" fill="${INK}"/><path d="M276 266 Q300 284 324 266 Z" fill="#fff"/>`,
@@ -44,10 +44,22 @@ function char({ id, skin = '#f2c9a5', shirt = ACC, pants = INK, hair = '#3a2a1e'
       ${hairFront}${capS}
       <g class="eyes" style="transform-origin:300px 204px"><circle cx="262" cy="204" r="13" fill="${INK}"/><circle cx="338" cy="204" r="13" fill="${INK}"/></g>
       <g class="brows">${browsS[brows]}</g>
+      ${glasses ? `<g fill="none" stroke="${glasses === true ? INK : glasses}" stroke-width="8"><circle cx="262" cy="206" r="30"/><circle cx="338" cy="206" r="30"/><path d="M292 204 h16 M232 200 l-46 -10 M368 200 l46 -10"/></g>` : ''}
+      ${mustache ? `<path d="M254 246 q20 -22 46 -8 q26 -14 46 8 q-10 16 -46 6 q-36 10 -46 -6 z" fill="${mustache}"/>` : ''}
       <g class="mouth">${mouths[mouth]}</g><g class="mouthT" style="display:none"><ellipse cx="300" cy="266" rx="22" ry="17" fill="${INK}"/></g>
       <circle cx="222" cy="240" r="17" fill="${ACC}" opacity=".22"/><circle cx="378" cy="240" r="17" fill="${ACC}" opacity=".22"/>
     </g>
     ${arm('armR', 404, armR, wrenchS + phoneS + scissorsS)}
   </g></svg>`;
 }
-module.exports = { char };
+// Reparto fijo: usa siempre estas funciones para que cada personaje se vea igual todas las semanas.
+const cast = {
+  lucia: (id, o = {}) => char({ id, skin: '#f0c4a0', shirt: '#e2481b', hair: '#3a2a1e', style: 'bob', ...o }),
+  paco: (id, o = {}) => char({ id, skin: '#f2d0b0', shirt: '#17130a', pants: '#4d4740', style: 'none', cap: '#e2481b', ...o }),
+  carmen: (id, o = {}) => char({ id, skin: '#f0c4a0', shirt: '#e2481b', hair: '#3a2a1e', style: 'bun', ...o }),
+  marta: (id, o = {}) => char({ id, skin: '#c98f66', shirt: '#5e7a6a', hair: '#7a3b1e', style: 'curly', ...o }),
+  antonio: (id, o = {}) => char({ id, skin: '#eac3a0', shirt: '#4d5863', pants: '#6b655c', hair: '#b5aea3', style: 'short', glasses: true, mustache: '#948c80', ...o }),
+  f1: (id, o = {}) => char({ id, skin: '#e9b98f', shirt: '#6f7d8c', style: 'none', cap: '#4d5863', ...o }),
+  f2: (id, o = {}) => char({ id, skin: '#c98f66', shirt: '#b89b6a', style: 'none', cap: '#8c7446', ...o }),
+};
+module.exports = { char, cast };

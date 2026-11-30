@@ -1,4 +1,4 @@
-// Uso: OUT=/ruta/salida node reel.js <episodio.js> [stills]
+// Uso: OUT=/ruta/salida node reel.js <episodio.js> [stills|cover]
 // Renderiza cada fotograma con seek(t) y lo monta con ffmpeg. 'stills' saca solo fotogramas de prueba.
 const { chromium } = require('playwright');
 const { spawn } = require('child_process');
@@ -72,6 +72,7 @@ window.seek=(t)=>{
   await pg.evaluate(() => { document.querySelector('#bar').style.display = 'none'; });
   await pg.screenshot({ path: path.join(OUT, spec.name + '-portada.jpg'), type: 'jpeg', quality: 93 });
   await pg.evaluate(() => { document.querySelector('#bar').style.display = ''; });
+  if (mode === 'cover') { await b.close(); console.log('portada', spec.name); return; } // solo portada
   const out = path.join(OUT, spec.name + '.mp4');
   const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
     ...(spec.audio ? ['-i', path.join(__dirname, spec.audio), '-af', 'apad,loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', '44100', '-ac', '2', '-t', String(T)] : ['-f', 'lavfi', '-i', 'anullsrc=channel_layout=stereo:sample_rate=44100']),
