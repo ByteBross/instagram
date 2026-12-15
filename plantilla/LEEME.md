@@ -13,7 +13,9 @@ Todo lo necesario para que los reels y carruseles se vean iguales cada semana.
 | `base.js` | Fuentes incrustadas en base64 y colores de la marca. |
 | `reel-lucia.js`, `reel-paco.js`, `reel-carmen.js` | Episodios 1–3, como ejemplo de guion técnico. |
 | `reel-paco-resena.js`, `reel-marta.js`, `reel-antonio.js` | Episodios 4–6 (semana 30 nov), ya con `cast` y `escenas.js`. Portada propia en una escena oculta (`data-s="40"`, `coverAt: 40.5`). |
+| `reel-carmen-planton.js`, `reel-lucia-planton.js`, `reel-marta-lista.js` | Episodios 7–9 (semana 14 dic), con el decorado `salon()`, `agenda()` y `gift()` de `escenas.js`. |
 | `carrusel-ejemplo.js` | Carrusel ilustrado de 7 diapositivas (1080×1350). |
+| `carrusel-bonos.js`, `carrusel-felicitar.js` | Carruseles de la semana 14 dic (bonos regalo y felicitación navideña). Aceptan `OUT` y `PREFIX`. |
 | `render.py` | Plantilla antigua de solo texto (ya no se usa). |
 
 ## Uso

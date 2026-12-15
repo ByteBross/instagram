@@ -26,8 +26,9 @@ Parámetros para `char()` de `chars.js`. Desde el 30 nov 2026 también están en
 | Fontanero 2 | Secundario. Nunca da precio («depende, llámame»). | `skin:'#c98f66', shirt:'#b89b6a', style:'none', cap:'#8c7446'` |
 | Clientes de Carmen | Secundarios, sin nombre. | pelo `short` o `curly`, camiseta `#6f7d8c`, con `cape:'#ffffff'` en el sillón |
 | Laura | Secundaria (solo carrusel). Novia a la que Carmen manda un presupuesto. | `skin:'#f2d0b0', shirt:'#e9b9a3', hair:'#b07a3e', style:'bob'` |
+| Clientas de la agenda de Carmen | Secundarias, solo nombres en agendas y chats: Pilar, Rosa, Inés, Marisa, Ana, Elena, Sonia. Rosa es la que recibe el recordatorio y la que cancela la víspera. | — |
 
-Escenarios ya dibujados: casa de Lucía (tubería, cuadro, cubo), peluquería de Carmen (espejo, estantería, sillón, mostrador con el móvil) y cocina (azulejos, armarios, fregadero y grifo que gotea: `kitchen()` en `escenas.js`). Piezas comunes en `escenas.js`: tarjeta de reseña sin logotipos, notificación, chat, calendario, etiquetas y la animación base (`tick`).
+Escenarios ya dibujados: casa de Lucía (tubería, cuadro, cubo), peluquería de Carmen (espejo, estantería, sillón, mostrador con el móvil y reloj de pared: `salon()` en `escenas.js`, con cliente sentado o sillón vacío) y cocina (azulejos, armarios, fregadero y grifo que gotea: `kitchen()` en `escenas.js`). Desde el 14 dic también hay agenda de papel (`agenda()`) y cajas de regalo (`gift()`). Piezas comunes en `escenas.js`: tarjeta de reseña sin logotipos, notificación, chat, calendario, etiquetas y la animación base (`tick`).
 
 ## Episodios publicados
 
@@ -36,21 +37,25 @@ Escenarios ya dibujados: casa de Lucía (tubería, cuadro, cubo), peluquería de
 | 1 | 24 nov 2026 | Lucía necesita un fontanero | Clienta | Lucía tiene una fuga y escribe a tres fontaneros. El primero contesta dos días después, el segundo no da precio y Paco responde en 10 minutos con precio (60 €) y cita. Llama a Paco. | No gana el más barato: gana quien contesta rápido, claro y con el siguiente paso. |
 | 2 | 25 nov 2026 | Paco se va sin pedir la reseña | Profesional | Paco arregla la fuga de Lucía y se va sin pedir la reseña porque le da corte. Luego la pide en caliente, manda el enlace por WhatsApp y contesta a todas. Acaba con más estrellas y más llamadas. | Cómo pedir reseñas de Google sin que dé corte. |
 | 3 | 27 nov 2026 | Carmen no da abasto | Profesional | Carmen corta el pelo mientras el móvil no para; cuando contesta, el cliente ya se ha ido a otra peluquería. Activa 4 ajustes de WhatsApp Business (bienvenida, ausencia, respuestas rápidas, catálogo) y el móvil responde solo. | WhatsApp Business puede contestar por ti. |
-
 | 4 | 30 nov 2026 | Paco recibe su primera reseña de 1 estrella | Profesional | Paco tiene 23 reseñas de 5 estrellas y le llega una de 1 de Antonio («Vino, cobró y al día siguiente seguía goteando»). Su impulso es contestar en caliente («¡Eso es mentira!»): error. Respira y contesta en 4 pasos. Su respuesta: «Gracias por contarlo, Antonio. Siento que siga goteando. El sábado estaba en otra urgencia. Te llamo hoy y lo dejamos bien.» | Cómo contestar una reseña mala: gracias, reconoce sin discutir, explica en una frase, solución por privado. La respuesta la leen los que vienen detrás. |
 | 5 | 2 dic 2026 | Marta mira las reseñas antes de llamar | Clienta | Marta, vecina de Lucía, tiene una fuga en la cocina. Mira las reseñas: el Fontanero 1 no contesta a ninguna; el Fontanero 2 contesta «Eso es mentira. A ver si pagas»; Paco contesta bien a la de Antonio. Marta llama a Paco: «si algo sale mal, este da la cara». | Una reseña mala no te hunde; una mala respuesta, sí. |
 | 6 | 4 dic 2026 | Antonio escribió la reseña en caliente | Cliente enfadado | Paco le arregló el grifo a Antonio el viernes; el sábado volvió a gotear, Antonio llamó, nadie contestó (Paco estaba en otra urgencia) y escribió la reseña. Solo necesitaba que alguien le preguntara «¿todo bien?». Ahora Paco escribe al día siguiente de cada trabajo: «Hola, soy Paco. ¿Qué tal sigue el grifo? Si notas algo, me dices y me paso.» | Mensaje de seguimiento al día siguiente: los problemas le llegan a él y no a las reseñas. |
+| 7 | 15 dic 2026 | La silla vacía | Profesional | En pleno diciembre, Lucía no se presenta a su cita de las 11:00 en la peluquería de Carmen y no avisa; esa misma mañana Carmen había dicho que no a tres clientas por no tener hueco. Pierde dos veces. Desde entonces, cada tarde: 1) mira la agenda de mañana, 2) manda un recordatorio con la respuesta rápida «/recordatorio» («Hola, [nombre] 👋 Te recuerdo tu cita mañana a las [hora]. ¿Me confirmas con un SÍ? Si no puedes venir, avísame y se lo doy a otra persona.»), 3) si alguien no puede, da el hueco a otra clienta (Marisa cancela, entra Inés). | Recordatorio la tarde antes con confirmación: 5 minutos al día y la silla llena. |
+| 8 | 16 dic 2026 | Lucía dejó plantada a Carmen | Clienta | La misma cita desde el lado de Lucía: entre la cena de empresa, los regalos y el festival del cole se le olvidó. Le dio tanta vergüenza que no se atrevió ni a escribir y pensó «ya no vuelvo». Carmen le escribe ese mismo día, sin reproches: «Hola, Lucía. Hoy te esperaba a las 11. ¿Todo bien? Si quieres, te busco otro hueco 😊». Lucía pide cita para el martes y vuelve. | Si alguien te falla, no le riñas: escríbele. Recuperas la cita y la clienta. |
+| 9 | 18 dic 2026 | La lista de espera | Clienta sin hueco | Marta quiere cortarse el pelo antes de Nochebuena y Carmen tiene la semana llena. Antes habría contestado «lo siento, no tengo hueco» y Marta se habría ido a otra peluquería. Ahora la apunta en su lista de espera (etiqueta «Lista de espera» de WhatsApp Business). La víspera, Rosa contesta al recordatorio que no puede ir; Carmen escribe a la lista («¡Se me ha liberado un hueco mañana a las 11! ¿Lo quieres?») y Marta contesta la primera. | Un «no hay hueco» no es un no: es un «te aviso». |
 
-Estado actual: Paco tiene 23 reseñas de 5 estrellas y una de 1 (Antonio) contestada bien; ahora manda un mensaje de seguimiento al día siguiente de cada trabajo. Marta es nueva clienta de Paco. Carmen tiene el WhatsApp automatizado. Lucía es clienta satisfecha de Paco. No se ha contado si Antonio cambió su reseña.
+Estado actual: Paco tiene 23 reseñas de 5 estrellas y una de 1 (Antonio) contestada bien; ahora manda un mensaje de seguimiento al día siguiente de cada trabajo. Marta es clienta de Paco y, desde el ep. 9, también de Carmen. Carmen tiene el WhatsApp automatizado, manda recordatorios cada tarde y tiene lista de espera. Lucía es clienta satisfecha de Paco y clienta de Carmen (faltó a una cita en diciembre y volvió). No se ha contado si Antonio cambió su reseña.
 
 ## Ideas para continuar
 
 - El episodio 3 desde el lado del cliente: alguien escribe a Carmen a las 23:41 y recibe respuesta al momento.
+- Enero: la cuesta de enero en la peluquería (huecos libres) y cómo llenarlos avisando a la lista de espera o a clientes que hace tiempo que no vienen.
+- Marta compra un bono regalo para Lucía (enlaza con el carrusel de bonos del 15 dic).
 - Lucía busca peluquería y encuentra (o no) a Carmen en Google Maps.
 - Antonio vuelve a llamar a Paco (¿cambia la reseña él solo?) o recomienda a Paco a un amigo.
 - Marta busca peluquería y no encuentra a Carmen en Google Maps (o la encuentra con horario mal puesto).
 - Carmen manda presupuestos de novia y no le contestan (ya salió en carrusel; podría ser episodio).
-- Carmen quiere que le reserven cita sin tener que contestar ella.
+- Carmen quiere que le reserven cita sin tener que contestar ella (agenda online con enlace; ojo: ya se usaron recordatorios y lista de espera).
 
 ## Temas ya usados en posts y carruseles (no repetir)
 
@@ -58,6 +63,8 @@ Estado actual: Paco tiene 23 reseñas de 5 estrellas y una de 1 (Antonio) contes
 - Semana 16 nov: frases de web que convencen, Google Maps en 6 pasos, test de 30 segundos de tu web, ¿basta con Instagram?, ¿cuánto cuesta una web?
 - Semana 23 nov: ¿hago la web yo o la encargo?, diccionario web sin palabras raras, checklist antes de encargar tu web (ilustrado con Carmen), pedir reseñas, WhatsApp Business, contestar rápido.
 - Semana 30 nov: contestar una reseña mala (4 pasos), por qué importa cómo contestas (vista del cliente), mensaje de seguimiento al día siguiente del trabajo, festivos de diciembre: avisar del horario en 5 sitios (Google, WhatsApp, Instagram, web, puerta), presupuesto sin respuesta: 3 mensajes (días 2, 5 y 10). Carruseles ilustrados con Carmen y Laura.
+- Semana 7 dic: no se publicó nada.
+- Semana 14 dic: recordatorio de cita la tarde antes, qué escribir tras un plantón, lista de espera (reels 7–9); bonos regalo de Navidad en 4 pasos (carrusel con Carmen), felicitar la Navidad a clientes sin parecer un anuncio: 3 reglas y 3 mensajes (carrusel con Paco, Carmen, Lucía, Marta y Laura).
 
 ## Qué ha funcionado
 
@@ -65,3 +72,6 @@ Estado actual: Paco tiene 23 reseñas de 5 estrellas y una de 1 (Antonio) contes
 - Los carruseles de solo texto sobre webs llegan a muy poca gente (19–35 cuentas).
 - Semana 23 nov: los 3 reels de historia con muñecos llegaron a 148–202 cuentas (media 172) con 10–11,5 s de visionado medio; el reel de solo texto de esa semana, a 16 cuentas (9,6 s). Los carruseles sobre webs, 15–27 cuentas. El mejor: Carmen y WhatsApp Business (202 cuentas, 12 interacciones, 1 compartido).
 - Los reels no consiguen guardados (0 en todos): por eso desde el 30 nov cada pieza lleva un mensaje o plantilla para copiar y guardar.
+- Semana 30 nov (publicada del 1 al 4 dic): los 3 reels de historia llegaron a 153–357 cuentas (media 238) con 11,9–15 s de visionado; los 2 carruseles, a 31–34 cuentas. El mejor, el de Marta mirando las reseñas (punto de vista de la clienta): 357 cuentas, 12 interacciones y los primeros 2 guardados en un reel.
+- Semana 7 dic sin publicaciones: las visualizaciones cayeron de 1.081 a 44 (−96 %) y las cuentas que interactúan, de 26 a 1. Hay que publicar todas las semanas.
+- Mejor hora en Metricool (dic): las 10:00 todos los días entre semana; la segunda, las 18:00 (martes a jueves) o las 11:00–12:00.
