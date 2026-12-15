@@ -1,5 +1,6 @@
 // Piezas comunes de los reels: decorados, tarjetas de reseña, móvil y animación base.
 // Úsalas junto a chars.js (cast) para que todo se vea igual cada semana.
+const { cast } = require('./chars');
 const ACC = '#e2481b', INK = '#17130a';
 const STAR = 'M12 1.8l3.1 6.6 7.1.8-5.3 4.9 1.5 7.1L12 17.6l-6.4 3.6 1.5-7.1L1.8 9.2l7.1-.8z';
 const stars = (n, s = 44, off = '#d3c9b8') => `<span class="stars">${[0, 1, 2, 3, 4].map(i => `<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path d="${STAR}" fill="${i < n ? ACC : off}"/></svg>`).join('')}</span>`;
@@ -25,6 +26,25 @@ const kitchen = (p = 'k', { drip = true } = {}) => `
 const cal = (l, t, day, num, attrs = '') => `<div class="cal" style="left:${l}px;top:${t}px" ${attrs}><u>${day}</u><b>${num}</b></div>`;
 const frame = (l, t, w, h, col) => `<div class="frame" style="left:${l}px;top:${t}px;width:${w}px;height:${h}px"><i style="background:${col}"></i></div>`;
 const win = (l, t) => `<div class="win" style="left:${l}px;top:${t}px"><i></i><b></b></div>`;
+
+// Decorado: peluquería de Carmen (espejo, estantería, sillón, mostrador con móvil y reloj de pared).
+// client = SVG del cliente sentado (se ocultan brazos y piernas) o null para el sillón vacío.
+const salon = (p, { client = null, carmen = {}, cutting = true, mob = true, clock = null } = {}) => `
+  <div class="mirror"><i></i><i></i></div>
+  <div class="shelf"><b style="height:120px;background:${ACC}"></b><b style="height:90px;background:${INK}"></b><b style="height:140px;background:#c9b79c"></b><b style="height:100px;background:#6f7d8c"></b></div>
+  ${clock ? `<div class="clk" id="${p}clk" data-h="${[].concat(clock)[0]}" data-t0="${[].concat(clock)[1] || 0}"><i class="hh"></i><i class="mm"></i><b></b></div>` : ''}
+  ${floor}
+  <div class="back"></div>
+  ${client ? `<div class="w seated" style="left:110px;top:830px">${client}</div>` : ''}
+  <div class="seat"></div><div class="pole"></div><div class="foot"></div>
+  ${client && cutting ? [0, 1, 2, 3, 4].map(i => `<div class="hb" data-x="${[210, 300, 380, 250, 420][i]}" data-p="${i * 0.21}"></div>`).join('') : ''}
+  <div class="w" style="left:${client ? 400 : 470}px;top:770px"><div style="transform:scaleX(-1);width:430px;height:645px">${cast.carmen(p + 'ca', { w: 430, armL: 10, armR: client && cutting ? -62 : 10, scissors: true, ...carmen })}</div></div>
+  <div class="counter"><i></i></div>
+  ${mob ? `<div class="mob" id="${p}mob"><i></i></div>` : ''}`;
+// Agenda de papel: rows = [{h:'11:00', n:'Lucía', cls:'hl', attrs:'id="x"'}]
+const agenda = (l, t, w, title, rows, attrs = '') => `<div class="ag" style="left:${l}px;top:${t}px;width:${w}px" ${attrs}><u>${title}</u>${rows.map(r => `<p class="${r.cls || ''}" ${r.attrs || ''}><b>${r.h}</b><span>${r.n}</span>${r.x || ''}</p>`).join('')}</div>`;
+// Caja de regalo
+const gift = (l, t, s, col = ACC, rib = '#fbfaf8', rot = 0) => `<div class="gift" style="left:${l}px;top:${t}px;width:${s}px;height:${s * 0.8}px;background:${col};transform:rotate(${rot}deg)"><i style="background:${rib}"></i><b style="background:${rib}"></b><s style="background:${rib};left:27%"></s><s style="background:${rib};left:49%"></s></div>`;
 
 const css = `
   .logo,#bar{display:none}
@@ -93,6 +113,42 @@ const css = `
   .tap i{position:absolute;left:0;top:0;width:150px;height:36px;border-radius:18px;background:#8a8378}
   .tap b{position:absolute;left:112px;top:20px;width:36px;height:46px;border-radius:0 0 12px 12px;background:#6b655c}
   .kd{position:absolute;left:0;top:0;width:24px;height:34px;background:#5aa7d6;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;opacity:0}
+
+  .mirror{position:absolute;left:70px;top:590px;width:400px;height:560px;border:18px solid #fff;border-radius:200px 200px 30px 30px;background:#cfe3ee;box-shadow:0 5px 0 #d3c9b8;overflow:hidden}
+  .mirror i{position:absolute;top:-40px;left:90px;width:36px;height:800px;background:rgba(255,255,255,.55);transform:rotate(24deg)}.mirror i+i{left:160px;width:16px}
+  .shelf{position:absolute;left:620px;top:600px;width:380px;height:170px;border-bottom:18px solid #b89b6a;display:flex;align-items:flex-end;gap:22px;padding:0 30px}
+  .shelf b{width:56px;border-radius:14px 14px 4px 4px;display:block}
+  .back{position:absolute;left:170px;top:1010px;width:280px;height:300px;border-radius:50px;background:#4d4740}
+  .seat{position:absolute;left:140px;top:1225px;width:340px;height:120px;border-radius:36px;background:${INK}}
+  .pole{position:absolute;left:290px;top:1340px;width:40px;height:70px;background:#8a8378}
+  .foot{position:absolute;left:210px;top:1400px;width:200px;height:26px;border-radius:13px;background:#8a8378}
+  .seated .armL,.seated .armR,.seated .legL,.seated .legR{display:none}
+  .hb{position:absolute;left:0;top:0;width:22px;height:10px;border-radius:5px;background:#6b4a2f}
+  .counter{position:absolute;left:800px;top:1190px;width:300px;height:210px;background:#c9b79c}.counter i{position:absolute;left:-16px;right:0;top:-22px;height:26px;border-radius:10px;background:#b89b6a}
+  .mob{position:absolute;left:880px;top:1020px;width:104px;height:160px;border-radius:22px;background:${INK};transform-origin:center bottom;z-index:5}
+  .mob i{position:absolute;inset:11px;border-radius:10px;background:#fbfaf8}
+  .clk{position:absolute;left:850px;top:810px;width:170px;height:170px;border-radius:50%;background:#fff;border:12px solid ${INK};z-index:3}
+  .clk i{position:absolute;left:50%;bottom:50%;width:10px;margin-left:-5px;border-radius:5px;background:${INK};transform-origin:50% 100%}
+  .clk .hh{height:42px}.clk .mm{height:62px;width:8px;margin-left:-4px;background:${ACC}}
+  .clk b{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;border-radius:50%;background:${INK}}
+  .ag{position:absolute;background:#fff;border-radius:36px;box-shadow:0 8px 0 #d3c9b8;padding:6px 44px 14px;z-index:5;color:${INK}}
+  .ag u{display:block;text-decoration:none;font-size:32px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:${ACC};padding:26px 0 16px;border-bottom:4px solid #eee7dc}
+  .ag p{display:flex;align-items:center;gap:28px;font-size:56px;font-weight:500;letter-spacing:-.02em;padding:22px 0;border-bottom:3px solid #eee7dc;position:relative;white-space:nowrap}
+  .ag p:last-child{border:0}.ag p b{font-weight:700;width:150px;flex:none}
+  .ag p.hl{color:${ACC}}.ag p.mut{color:#b5aea3}
+  .ag .strike{position:absolute;left:170px;top:50%;height:8px;margin-top:-4px;border-radius:4px;background:${ACC};transform-origin:left center}
+  .gift{position:absolute;border-radius:16px;box-shadow:0 6px 0 rgba(0,0,0,.12)}
+  .gift i{position:absolute;left:50%;top:0;bottom:0;width:18%;transform:translateX(-50%)}
+  .gift b{position:absolute;top:30%;left:0;right:0;height:16%}
+  .gift s{position:absolute;top:-20%;width:24%;height:24%;border-radius:50% 50% 12% 50%}
+  .gift s+s{border-radius:50% 50% 50% 12%}
+  .copy{background:#fff;color:${INK};border-radius:40px;padding:40px 46px;font-size:52px;line-height:1.22;letter-spacing:-.02em;font-weight:500;margin-top:50px}
+  .copy u{text-decoration:none;color:${ACC};font-weight:700}
+  .copy small{display:block;font-size:28px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8a8378;margin-bottom:14px}
+  .inp{background:#fff;border-radius:60px;padding:22px 34px;font-size:46px;font-weight:500;min-height:98px;border:4px solid ${ACC};margin:0 28px}
+  .numb{position:absolute;left:84px;top:236px;width:130px;height:130px;border-radius:36px;background:${ACC};color:#fff;font-size:92px;font-weight:700;display:flex;align-items:center;justify-content:center;z-index:6}
+  .think{position:absolute;background:#fff;color:${INK};border-radius:80px;padding:40px 56px;font-size:84px;font-weight:600;letter-spacing:-.035em;box-shadow:0 8px 0 #d3c9b8;z-index:6;white-space:nowrap}
+  .think i{position:absolute;border-radius:50%;background:#fff;box-shadow:0 5px 0 #d3c9b8}
 `;
 
 // Animación base: zoom lento de cámara, balanceo, parpadeo y bocas que hablan.
@@ -116,7 +172,11 @@ const tick = ({ talk = {}, extra = '', T }) => `(t,cl,eo,back)=>{
   $$('.spark').forEach((s,i)=>{s.style.transform='scale('+(0.7+0.4*Math.abs(S(t*3+i*1.3)))+') rotate('+(t*40+i*30)+'deg)';});
   $$('.wave').forEach((w,i)=>{const k=((t*1.6+i*0.5)%1); const r=30+k*150; w.style.width=w.style.height=(r*2)+'px'; w.style.marginLeft=w.style.marginTop=(-r)+'px'; w.style.opacity=(1-k)*0.8*(+w.dataset.on<=t?1:0)*(w.dataset.off&&t>+w.dataset.off?0:1);});
   $$('.puff').forEach((p,i)=>{const k=((t*1.2+i*0.33)%1); p.style.transform='translate('+(S(i*2+k*4)*30)+'px,'+(-k*160)+'px) scale('+(0.5+k)+')'; p.style.opacity=(t>=+p.dataset.on&&t<+p.dataset.off)?(1-k)*0.9:0;});
+
+  $$('.seated .ch').forEach(c=>{c.querySelector('.bob').style.transform='none';});
+  $$('.hb').forEach(d=>{const k=((t*0.8+ +d.dataset.p)%1); d.style.transform='translate('+(+d.dataset.x+S(k*9)*14)+'px,'+(930+k*330)+'px) rotate('+(k*300)+'deg)'; d.style.opacity=k>0.92?0:1;});
+  $$('.clk').forEach(c=>{const h=+c.dataset.h+ Math.max(0,t-(+c.dataset.t0))*0.06; c.querySelector('.hh').style.transform='rotate('+((h%12)*30)+'deg)'; c.querySelector('.mm').style.transform='rotate('+((h%1)*360)+'deg)';});
   ${extra}
 }`;
 
-module.exports = { ACC, INK, stars, tickS, crossS, floor, W, flip, review, kitchen, cal, frame, win, css, tick };
+module.exports = { ACC, INK, stars, tickS, crossS, floor, W, flip, review, kitchen, cal, frame, win, salon, agenda, gift, css, tick };
