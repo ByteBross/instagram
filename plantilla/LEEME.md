@@ -14,8 +14,10 @@ Todo lo necesario para que los reels y carruseles se vean iguales cada semana.
 | `reel-lucia.js`, `reel-paco.js`, `reel-carmen.js` | Episodios 1–3, como ejemplo de guion técnico. |
 | `reel-paco-resena.js`, `reel-marta.js`, `reel-antonio.js` | Episodios 4–6 (semana 30 nov), ya con `cast` y `escenas.js`. Portada propia en una escena oculta (`data-s="40"`, `coverAt: 40.5`). |
 | `reel-carmen-planton.js`, `reel-lucia-planton.js`, `reel-marta-lista.js` | Episodios 7–9 (semana 14 dic), con el decorado `salon()`, `agenda()` y `gift()` de `escenas.js`. |
+| `reel-carmen-lavacabezas.js`, `reel-paco-tarjeta.js`, `reel-antonio-recomienda.js` | Episodios 10–12 (semana 21 dic), con `washbasin()`, `contacts()` y `vcard()` de `escenas.js`. |
 | `carrusel-ejemplo.js` | Carrusel ilustrado de 7 diapositivas (1080×1350). |
 | `carrusel-bonos.js`, `carrusel-felicitar.js` | Carruseles de la semana 14 dic (bonos regalo y felicitación navideña). Aceptan `OUT` y `PREFIX`. |
+| `carrusel-fotos-google.js`, `carrusel-descuento.js` | Carruseles de la semana 21 dic (6 fotos para la ficha de Google y «¿me haces descuento?»). Aceptan `OUT` y `PREFIX`. |
 | `render.py` | Plantilla antigua de solo texto (ya no se usa). |
 
 ## Uso
@@ -39,6 +41,8 @@ Un episodio es un módulo con `name`, `duration`, `coverAt`, `audio`, `stills`, 
 - `tick(t)`: código que se ejecuta en cada fotograma para lo que se mueve todo el rato (balanceo, parpadeo, bocas que hablan, piernas que caminan, objetos que caen).
 - Sin logotipo y sin línea de tiempo: `.logo,#bar{display:none}`.
 - Zona segura: no pongas texto importante por encima de y=200 ni por debajo de y=1500.
+- No uses la clase `big` en tus elementos: `reel.js` ya la usa para el número gigante (letra cursiva y naranja). Para versiones grandes usa `lg` (por ejemplo `vcard({ cls: 'lg' })`).
+- Las ondas de toque (`.wave`) quedan por debajo del móvil (`.phone`, z-index 5): si van encima, añade `.wave{z-index:7}` al `css` del episodio.
 
 ## Sincronizar con la voz
 

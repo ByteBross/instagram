@@ -46,6 +46,20 @@ const agenda = (l, t, w, title, rows, attrs = '') => `<div class="ag" style="lef
 // Caja de regalo
 const gift = (l, t, s, col = ACC, rib = '#fbfaf8', rot = 0) => `<div class="gift" style="left:${l}px;top:${t}px;width:${s}px;height:${s * 0.8}px;background:${col};transform:rotate(${rot}deg)"><i style="background:${rib}"></i><b style="background:${rib}"></b><s style="background:${rib};left:27%"></s><s style="background:${rib};left:49%"></s></div>`;
 
+// Lavacabezas de la peluquería. clog=true: atascado, con agua que rebosa y charco. Pensado para t=940 (suelo en 1400).
+const washbasin = (l, t, { clog = true } = {}) => `<div class="lav" style="left:${l}px;top:${t}px">
+  <div class="lvneck"></div><div class="lvbowl"></div><div class="lvrim"></div>
+  ${clog ? `<div class="lvwater"></div>${[0, 1, 2, 3].map(i => `<div class="lvbb" data-p="${i * 0.25}" data-x="${70 + i * 85}"></div>`).join('')}${[0, 1, 2, 3].map(i => `<div class="lvd" data-p="${i * 0.27}" data-x="${i % 2 ? 418 : -16}"></div>`).join('')}` : ''}
+  <div class="lvped"></div></div>${clog ? `<div class="pud" style="left:${l - 40}px;top:${1380}px"></div>` : ''}`;
+const lupa = (s = 40) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="#8a8378" stroke-width="2.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>`;
+// Lista de contactos del móvil. rows = [{n:'Paco Bar', c:'#b89b6a', hl:true, hlAttrs:'data-in=..', attrs:'data-in=..'}]
+const contacts = (q, rows, { typeAt = null } = {}) => `<div class="srch">${lupa(44)}<span ${typeAt !== null ? `data-in="${typeAt}" data-fx="type" data-d="0.45"` : ''}>${q}</span></div>
+  ${rows.map(r => `<div class="ct ${r.cls || ''}" ${r.attrs || ''}><span style="background:${r.c}">${r.ini || r.n[0]}</span>${r.n}${r.hl ? `<div class="cthl" ${r.hlAttrs || ''}><span>${tickS(40)}</span>${r.n}</div>` : ''}</div>`).join('')}`;
+// Tarjeta de contacto para reenviar (burbuja de chat, sin logotipos). fwd = muestra «Reenviado».
+const vcard = ({ name = 'Paco · Fontanero', what = 'Fugas, atascos y calentadores', line = 'Contesto rápido por WhatsApp 👇', btn = 'Escribir a Paco', fwd = false, cls = '', attrs = '' } = {}) => `<div class="vc ${cls}" ${attrs}>${fwd ? `<small>↪ Reenviado</small>` : ''}
+  <div class="vch"><span>🔧</span><div><b>${name}</b><p>${what}</p></div></div>
+  <p class="vcl">${line}</p><div class="vcb">${btn}</div></div>`;
+
 const css = `
   .logo,#bar{display:none}
   .sc.light{background:#f6f1ea}
@@ -149,6 +163,35 @@ const css = `
   .numb{position:absolute;left:84px;top:236px;width:130px;height:130px;border-radius:36px;background:${ACC};color:#fff;font-size:92px;font-weight:700;display:flex;align-items:center;justify-content:center;z-index:6}
   .think{position:absolute;background:#fff;color:${INK};border-radius:80px;padding:40px 56px;font-size:84px;font-weight:600;letter-spacing:-.035em;box-shadow:0 8px 0 #d3c9b8;z-index:6;white-space:nowrap}
   .think i{position:absolute;border-radius:50%;background:#fff;box-shadow:0 5px 0 #d3c9b8}
+  .lav{position:absolute;width:420px;height:460px}
+  .lvneck{position:absolute;left:300px;top:10px;width:28px;height:140px;border-radius:14px;background:#8a8378}
+  .lvneck::after{content:'';position:absolute;right:0;top:0;width:120px;height:28px;border-radius:14px;background:#8a8378}
+  .lvbowl{position:absolute;left:0;top:140px;width:420px;height:160px;border-radius:0 0 210px 210px/0 0 160px 160px;background:${INK}}
+  .lvrim{position:absolute;left:-12px;top:126px;width:444px;height:36px;border-radius:18px;background:#4d4740;z-index:2}
+  .lvwater{position:absolute;left:4px;top:98px;width:412px;height:62px;border-radius:50%;background:#5aa7d6;z-index:3;transform-origin:50% 100%}
+  .lvbb{position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;border:5px solid #fff;opacity:0;z-index:4}
+  .lvd{position:absolute;left:0;top:0;width:24px;height:34px;background:#5aa7d6;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;z-index:4}
+  .lvped{position:absolute;left:175px;top:290px;width:70px;height:170px;background:#4d4740}
+  .pud{position:absolute;width:500px;height:46px;border-radius:50%;background:#5aa7d6;opacity:.55;transform-origin:center;z-index:1}
+  .srch{margin:26px 28px 14px;background:#fff;border-radius:40px;padding:18px 28px;font-size:46px;font-weight:500;display:flex;gap:18px;align-items:center;min-height:92px}
+  .ct{position:relative;display:flex;align-items:center;gap:26px;padding:20px 36px;font-size:50px;font-weight:500;letter-spacing:-.02em;border-bottom:3px solid #e7e2d9;background:#fbfaf8;white-space:nowrap}
+  .ct>span{width:84px;height:84px;border-radius:50%;color:#fff;font-weight:700;font-size:40px;display:flex;align-items:center;justify-content:center;flex:none}
+  .ct.none{color:#8a8378;justify-content:center;background:none;border:0;font-size:46px}
+  .cthl{position:absolute;inset:0;display:flex;align-items:center;gap:26px;padding:20px 36px;background:#fde6dd;color:${ACC};font-weight:700;box-shadow:inset 0 0 0 5px ${ACC}}
+  .cthl>span{width:84px;height:84px;border-radius:50%;background:${ACC};display:flex;align-items:center;justify-content:center;flex:none}
+  .ctl{position:absolute;background:#fff;border-radius:40px;overflow:hidden;box-shadow:0 8px 0 #d3c9b8;z-index:5;color:${INK}}
+  .ctl .srch{background:#f1ede6}.ctl .ct{background:#fff}.ctl .ct:last-child{border:0}
+  .vc{align-self:flex-start;background:#fff;color:${INK};border-radius:30px 30px 30px 8px;padding:24px 28px;width:640px;position:relative}
+  .vc small{display:block;font-size:30px;font-style:italic;color:#8a8378;margin-bottom:12px}
+  .vch{display:flex;gap:22px;align-items:center}
+  .vch>span{width:96px;height:96px;border-radius:50%;background:${ACC};display:flex;align-items:center;justify-content:center;font-size:50px;flex:none}
+  .vch b{display:block;font-size:46px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+  .vch p{font-size:36px;color:#4d4740;margin-top:6px;line-height:1.2}
+  .vcl{font-size:38px;margin:20px 0 16px;line-height:1.2}
+  .vcb{background:${ACC};color:#fff;border-radius:22px;text-align:center;font-size:40px;font-weight:600;padding:18px 0}
+  .vc.lg{position:absolute;padding:36px 40px;border-radius:44px;box-shadow:0 8px 0 #d3c9b8;z-index:5}
+  .vc.lg .vch>span{width:112px;height:112px;font-size:58px}.vc.lg .vch b{font-size:50px;white-space:nowrap}.vc.lg .vch p{font-size:38px}
+  .vc.lg .vcl{font-size:40px;margin:26px 0 20px}.vc.lg .vcb{font-size:44px;padding:22px 0;border-radius:26px}
 `;
 
 // Animación base: zoom lento de cámara, balanceo, parpadeo y bocas que hablan.
@@ -176,7 +219,11 @@ const tick = ({ talk = {}, extra = '', T }) => `(t,cl,eo,back)=>{
   $$('.seated .ch').forEach(c=>{c.querySelector('.bob').style.transform='none';});
   $$('.hb').forEach(d=>{const k=((t*0.8+ +d.dataset.p)%1); d.style.transform='translate('+(+d.dataset.x+S(k*9)*14)+'px,'+(930+k*330)+'px) rotate('+(k*300)+'deg)'; d.style.opacity=k>0.92?0:1;});
   $$('.clk').forEach(c=>{const h=+c.dataset.h+ Math.max(0,t-(+c.dataset.t0))*0.06; c.querySelector('.hh').style.transform='rotate('+((h%12)*30)+'deg)'; c.querySelector('.mm').style.transform='rotate('+((h%1)*360)+'deg)';});
+  $$('.lvwater').forEach(w=>{w.style.transform='scaleY('+(1.05+0.22*S(t*5))+') scaleX('+(1+0.015*S(t*7))+')';});
+  $$('.lvbb').forEach(b=>{const k=((t*0.9+ +b.dataset.p)%1); b.style.transform='translate('+(+b.dataset.x)+'px,'+(112-k*90)+'px) scale('+(0.5+k*0.7)+')'; b.style.opacity=k<0.82?0.95:0;});
+  $$('.lvd').forEach(d=>{const k=((t*1.25+ +d.dataset.p)%1); d.style.transform='translate('+(+d.dataset.x)+'px,'+(150+k*k*300)+'px)'; d.style.opacity=k>0.93?0:1;});
+  $$('.pud').forEach(p=>{p.style.transform='scaleX('+(0.8+0.2*Math.abs(S(t*0.9)))+')';});
   ${extra}
 }`;
 
-module.exports = { ACC, INK, stars, tickS, crossS, floor, W, flip, review, kitchen, cal, frame, win, salon, agenda, gift, css, tick };
+module.exports = { ACC, INK, stars, tickS, crossS, floor, W, flip, review, kitchen, cal, frame, win, salon, agenda, gift, washbasin, lupa, contacts, vcard, css, tick };
